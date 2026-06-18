@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Base de Datos Relacional Principal
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: puertocupos_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: puerto_user
+      POSTGRES_PASSWORD: puerto_password
+      POSTGRES_DB: puertocupos_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Base de Datos en Memoria para Concurrencia
+  redis_cache:
+    image: redis:7-alpine
+    container_name: puertocupos_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
